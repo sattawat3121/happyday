@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หน้า 2 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>มีอะไรอยากบอกพี่นัด 💖</h1>
+
+<img src="pic2.jpg" class="photo">
+
+<p>
+ขอบคุณพี่นัดที่ยังอยู่กับน้องนะครับ 🥺<br><br>
+
+ตั้งแต่พี่นัดเข้ามา  
+น้องรู้สึกดีขึ้นมากๆเลยนะ 💖<br><br>
+
+เมื่อก่อนน้องเป็นคนที่ค่อนข้างเศร้า  
+แล้วก็มีอาการเครียดสะสม รวมถึงนอนไม่หลับมาหลายปีแล้ว<br><br>
+
+แต่พอมีพี่นัดเข้ามา  
+มันเหมือนมีอะไรบางอย่างที่ช่วยฮีลใจน้อง  
+ทำให้อารมณ์ดีขึ้น รู้สึกสบายใจมากขึ้น 🥰<br><br>
+
+ถึงแม้เรื่องนอนไม่หลับจะยังไม่หาย  
+แต่แค่มีพี่นัดอยู่ตรงนี้  
+มันก็ทำให้น้องรู้สึกดีขึ้นกว่าเดิมมากๆแล้วจริงๆ<br><br>
+
+ขอบคุณนะครับพี่นัด💖
+</p>
+<p>อยู่ด้วยกันไปนานๆนะครับ 🥺💖</p>
+
+<button class="center-btn" onclick="nextPage()">ไปต่อ 😆</button>
+
+</div>
+
+<script>
+window.onload = () => {
+    const music = document.getElementById("bgMusic");
+
+    if (localStorage.getItem("musicPlaying") === "true") {
+        const time = localStorage.getItem("musicTime") || 0;
+
+        music.currentTime = time; // ⏱️ กลับไปจุดเดิม
+        music.play();
+    }
+
+
+};
+    function nextPage() {
+window.location.href = "page3.html";
+}
+
+</script>
+
+</body>
+</html>

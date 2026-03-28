@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>หน้า 3 💌</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>มีอะไรจะบอกอีก 😆</h1>
+
+<img src="pic2.jpg" class="photo">
+
+<p>
+    ติดถึงจังเลย ตอนไหนจะได้เจออีกน้อ<br><br>
+    นับวันรอเเล้วเนี้ยพี่นัด เดือนพฤษภาคมใช่ม่ะ💖<br>
+    ตอนอยู่กับพี่นัดชอบมากๆเลย อิอิ 🥰
+    บอกแค่นี้แหละ บอกเยอะเขิน555
+    จุ้บๆๆคับ
+</p>
+
+<button class="center-btn" onclick="goHome()">เริ่มใหม่ 🥰</button>
+
+</div>
+
+
+<script>
+window.onload = () => {
+    const music = document.getElementById("bgMusic");
+
+    if (localStorage.getItem("musicPlaying") === "true") {
+        const time = localStorage.getItem("musicTime") || 0;
+
+        music.currentTime = time; // ⏱️ กลับไปจุดเดิม
+        music.play();
+    }
+};
+    function goHome() {
+window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

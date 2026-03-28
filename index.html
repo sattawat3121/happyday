@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Day 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1 id="text">วันนี้มีอะไรจะบอก 💕</h1>
+
+<img src="pic2.jpg" class="photo">
+
+<div class="btn-group">
+    <button onclick="playMusic()">รัก 💖</button>
+    <button id="noBtn">ไม่รัก 😆</button>
+</div>
+
+</div>
+
+<script>
+// โหลดเสร็จแล้วค่อยทำงาน
+window.onload = () => {
+
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".container");
+
+    // 😆 ปุ่มหนีแบบอยู่ในกรอบ
+    noBtn.addEventListener("mouseover", () => {
+
+        const box = container.getBoundingClientRect();
+
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        const padding = 20;
+
+        const x = Math.random() * (box.width - btnWidth - padding);
+        const y = Math.random() * (box.height - btnHeight - padding);
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+};
+
+// 💖 เล่นเพลง
+function playMusic() {
+    const music = document.getElementById("bgMusic");
+
+    music.play();
+
+    // 💾 บันทึกสถานะ
+    localStorage.setItem("musicPlaying", "true");
+
+    // ⏱️ อัปเดตเวลาเพลงทุก 1 วิ
+    setInterval(() => {
+        localStorage.setItem("musicTime", music.currentTime);
+    }, 1000);
+
+    setTimeout(() => {
+        window.location.href = "page2.html";
+    }, 1500);
+}
+</script>
